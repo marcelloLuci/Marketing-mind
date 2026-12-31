@@ -23,7 +23,6 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -45,7 +44,6 @@ data class StudioUiState(
     val activeProject: ProjectEntity? = null,
     val savedAssets: List<SavedAssetEntity> = emptyList(),
     val isPlaceholderAi: Boolean = true,
-    // Module controls & loading
     val isGeneratingIcp: Boolean = false,
     val isGeneratingMarket: Boolean = false,
     val isGeneratingFunnel: Boolean = false,
@@ -57,11 +55,9 @@ data class StudioUiState(
     val copyExtraContext: String = "",
     val isGeneratingSocial: Boolean = false,
     val socialTopic: String = "",
-    // Vault filters
     val vaultQuery: String = "",
     val vaultCategoryFilter: AssetCategory? = null,
     val vaultOnlyActiveProject: Boolean = false,
-    // Active project outputs
     val outputs: ModuleOutputs = ModuleOutputs(),
     val errorMessage: String? = null
 ) {
@@ -161,7 +157,13 @@ class MarketMindViewModel(
             try {
                 val report = aiRepository.generateIcp(project)
                 updateOutputs(project.id) { it.copy(icpReport = report) }
+            } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+                android.util.Log.e("MarketMindVM", "ICP generation timed out", e)
+                _snackbarEvents.emit("Tempo esgotado ao gerar ICP. Tente novamente.")
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
+                android.util.Log.e("MarketMindVM", "ICP generation failed", e)
                 _snackbarEvents.emit("Erro ao gerar ICP: ${e.localizedMessage ?: "tente novamente"}")
             } finally {
                 _localUiState.update { it.copy(isGeneratingIcp = false) }
@@ -176,7 +178,13 @@ class MarketMindViewModel(
             try {
                 val report = aiRepository.generateMarketAnalysis(project)
                 updateOutputs(project.id) { it.copy(marketReport = report) }
+            } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+                android.util.Log.e("MarketMindVM", "Market analysis timed out", e)
+                _snackbarEvents.emit("Tempo esgotado na análise de mercado. Tente novamente.")
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
+                android.util.Log.e("MarketMindVM", "Market analysis failed", e)
                 _snackbarEvents.emit("Erro na análise: ${e.localizedMessage ?: "tente novamente"}")
             } finally {
                 _localUiState.update { it.copy(isGeneratingMarket = false) }
@@ -196,7 +204,13 @@ class MarketMindViewModel(
             try {
                 val report = aiRepository.generateFunnel(project, type)
                 updateOutputs(project.id) { it.copy(funnelReport = report) }
+            } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+                android.util.Log.e("MarketMindVM", "Funnel generation timed out", e)
+                _snackbarEvents.emit("Tempo esgotado ao gerar funil. Tente novamente.")
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
+                android.util.Log.e("MarketMindVM", "Funnel generation failed", e)
                 _snackbarEvents.emit("Erro ao gerar funil: ${e.localizedMessage ?: "tente novamente"}")
             } finally {
                 _localUiState.update { it.copy(isGeneratingFunnel = false) }
@@ -240,7 +254,13 @@ class MarketMindViewModel(
                         copyIsSample = output.isSample
                     )
                 }
+            } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+                android.util.Log.e("MarketMindVM", "Copy generation timed out", e)
+                _snackbarEvents.emit("Tempo esgotado ao gerar copy. Tente novamente.")
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
+                android.util.Log.e("MarketMindVM", "Copy generation failed", e)
                 _snackbarEvents.emit("Erro ao gerar copy: ${e.localizedMessage ?: "tente novamente"}")
             } finally {
                 _localUiState.update { it.copy(isGeneratingCopy = false) }
@@ -261,7 +281,13 @@ class MarketMindViewModel(
                 val updated = aiRepository.refineCopy(project, currentText, refinement, targetTone)
                 updateOutputs(project.id) { it.copy(copyText = updated) }
                 _snackbarEvents.emit("Copy ajustada: ${refinement.label}")
+            } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+                android.util.Log.e("MarketMindVM", "Copy refinement timed out", e)
+                _snackbarEvents.emit("Tempo esgotado ao refinar copy. Tente novamente.")
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
+                android.util.Log.e("MarketMindVM", "Copy refinement failed", e)
                 _snackbarEvents.emit("Erro ao refinar copy: ${e.localizedMessage ?: "tente novamente"}")
             } finally {
                 _localUiState.update { it.copy(isRefiningCopy = false) }
@@ -281,7 +307,13 @@ class MarketMindViewModel(
             try {
                 val report = aiRepository.generateSocialPack(project, topic)
                 updateOutputs(project.id) { it.copy(socialReport = report) }
+            } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
+                android.util.Log.e("MarketMindVM", "Social pack timed out", e)
+                _snackbarEvents.emit("Tempo esgotado ao gerar conteúdo social. Tente novamente.")
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
+                android.util.Log.e("MarketMindVM", "Social pack failed", e)
                 _snackbarEvents.emit("Erro ao gerar conteúdo social: ${e.localizedMessage ?: "tente novamente"}")
             } finally {
                 _localUiState.update { it.copy(isGeneratingSocial = false) }

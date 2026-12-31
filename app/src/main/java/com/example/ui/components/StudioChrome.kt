@@ -236,7 +236,6 @@ private fun TopContextBar(
                     }
                 }
 
-                // Active Project Brain global selector pill
                 Surface(
                     modifier = Modifier
                         .weight(1f)
@@ -337,7 +336,6 @@ private fun SidebarContent(
             .padding(horizontal = 14.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        // Brand Identity
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -380,7 +378,6 @@ private fun SidebarContent(
 
         Spacer(Modifier.height(6.dp))
 
-        // Active project compact card inside sidebar
         Surface(
             modifier = Modifier
                 .fillMaxWidth()

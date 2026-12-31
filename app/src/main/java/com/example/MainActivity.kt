@@ -31,6 +31,7 @@ import com.example.ui.theme.MarketMindTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        configureAppCheck(this, intent)
         enableEdgeToEdge()
 
         val appContainer = (application as MarketMindApp).container
@@ -64,7 +65,6 @@ private fun MarketMindRoot(viewModel: MarketMindViewModel) {
         }
     }
 
-    // Back from secondary modules returns to Module 1 (DNA & ICP)
     BackHandler(enabled = uiState.selectedModule != StudioModule.DNA) {
         viewModel.selectModule(StudioModule.DNA)
     }

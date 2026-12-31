@@ -119,7 +119,6 @@ data class SavedAssetEntity(
     val updatedAt: Long = System.currentTimeMillis()
 )
 
-// Structured AI outputs for rich SaaS rendering
 data class IcpReport(
     val deepPains: List<String>,
     val hiddenDesires: List<String>,

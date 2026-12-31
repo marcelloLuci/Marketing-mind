@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -64,7 +65,6 @@ import com.example.ui.theme.AmberAccent
 import com.example.ui.theme.EmeraldAccent
 import com.example.ui.theme.IndigoPrimary
 import com.example.ui.theme.RoseAccent
-import com.example.ui.theme.SkyAccent
 import com.example.ui.theme.VioletSecondary
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -82,6 +82,7 @@ fun DnaScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .imePadding()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -103,13 +104,13 @@ fun DnaScreen(
             }
 
             if (project != null) {
-                var name by remember(project.id) { mutableStateOf(project.name) }
-                var niche by remember(project.id) { mutableStateOf(project.niche) }
-                var ticketPrice by remember(project.id) { mutableStateOf(project.ticketPrice) }
-                var mainPromise by remember(project.id) { mutableStateOf(project.mainPromise) }
-                var targetAudience by remember(project.id) { mutableStateOf(project.targetAudience) }
-                var mainPains by remember(project.id) { mutableStateOf(project.mainPains) }
-                var toneOfVoice by remember(project.id) { mutableStateOf(project.toneOfVoice) }
+                var name by remember(project.id, project.updatedAt) { mutableStateOf(project.name) }
+                var niche by remember(project.id, project.updatedAt) { mutableStateOf(project.niche) }
+                var ticketPrice by remember(project.id, project.updatedAt) { mutableStateOf(project.ticketPrice) }
+                var mainPromise by remember(project.id, project.updatedAt) { mutableStateOf(project.mainPromise) }
+                var targetAudience by remember(project.id, project.updatedAt) { mutableStateOf(project.targetAudience) }
+                var mainPains by remember(project.id, project.updatedAt) { mutableStateOf(project.mainPains) }
+                var toneOfVoice by remember(project.id, project.updatedAt) { mutableStateOf(project.toneOfVoice) }
 
                 fun currentDraft(): ProjectEntity = project.copy(
                     name = name.trim().ifBlank { project.name },
@@ -256,7 +257,6 @@ fun DnaScreen(
                     icp?.let { report ->
                         val markdown = report.toMarkdown(project.name)
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            // Awareness Level Highlight
                             Surface(
                                 shape = RoundedCornerShape(16.dp),
                                 color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f),

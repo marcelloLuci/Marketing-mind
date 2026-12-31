@@ -11,11 +11,6 @@ import com.example.data.model.MarketAnalysisReport
 import com.example.data.model.ProjectEntity
 import com.example.data.model.SocialPackReport
 
-/**
- * Single abstraction for every generative marketing capability in MarketMind Studio.
- * Currently backed by [PlaceholderAiRepository] because Firebase setup was declined.
- * Connect Firebase AI Logic later by providing a Firebase-backed implementation here.
- */
 interface AiRepository {
     val isUsingPlaceholderMode: Boolean
 

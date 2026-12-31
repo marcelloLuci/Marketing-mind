@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -141,7 +140,7 @@ fun ModuleHeaderHero(
     trailing: @Composable (() -> Unit)? = null
 ) {
     val isPreview = LocalInspectionMode.current
-    val previewPainter = if (isPreview) painterResource(R.drawable.img_studio_hero_1798728274415) else null
+    val previewPainter = if (isPreview) painterResource(R.drawable.img_studio_hero_1798732424457) else null
 
     Surface(
         modifier = modifier
@@ -153,7 +152,7 @@ fun ModuleHeaderHero(
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             AsyncImage(
-                model = R.drawable.img_studio_hero_1798728274415,
+                model = R.drawable.img_studio_hero_1798732424457,
                 contentDescription = null,
                 placeholder = previewPainter,
                 error = previewPainter,

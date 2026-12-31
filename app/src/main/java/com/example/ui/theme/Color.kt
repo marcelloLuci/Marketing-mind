@@ -24,7 +24,7 @@ val Slate800 = Color(0xFF1E293B)
 val Slate900 = Color(0xFF0F172A)
 val Slate950 = Color(0xFF090D16)
 
-// Semantic Accents (used purposefully for SWOT, categories, KPIs, notices)
+// Semantic Accents
 val EmeraldAccent = Color(0xFF059669)
 val EmeraldContainer = Color(0xFFECFDF5)
 val EmeraldDarkContainer = Color(0xFF064E3B)

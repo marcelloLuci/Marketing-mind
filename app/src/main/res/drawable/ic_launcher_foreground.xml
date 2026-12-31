@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/marketmind_icon_fg_1798728271239"
+        android:drawable="@drawable/marketmind_icon_fg_1798732419774"
         android:gravity="center" />
 </layer-list>

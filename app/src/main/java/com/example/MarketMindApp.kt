@@ -3,8 +3,8 @@ package com.example
 import android.app.Application
 import com.example.data.db.MarketMindDatabase
 import com.example.data.repository.AiRepository
+import com.example.data.repository.FirebaseAiRepository
 import com.example.data.repository.MarketMindRepository
-import com.example.data.repository.PlaceholderAiRepository
 
 class AppContainer(application: Application) {
     private val database by lazy { MarketMindDatabase.getInstance(application) }
@@ -18,7 +18,7 @@ class AppContainer(application: Application) {
     }
 
     val aiRepository: AiRepository by lazy {
-        PlaceholderAiRepository()
+        FirebaseAiRepository()
     }
 }
 

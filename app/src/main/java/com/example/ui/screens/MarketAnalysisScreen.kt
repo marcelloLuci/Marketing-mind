@@ -135,7 +135,6 @@ fun MarketAnalysisScreen(
                     report?.let { data ->
                         val markdown = data.toMarkdown(project.name)
                         Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                            // USP Card
                             Surface(
                                 shape = RoundedCornerShape(16.dp),
                                 color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f),
@@ -171,7 +170,6 @@ fun MarketAnalysisScreen(
                                 }
                             }
 
-                            // Adaptive SWOT Grid
                             Text(
                                 text = "Análise SWOT Simplificada",
                                 style = MaterialTheme.typography.titleMedium,
