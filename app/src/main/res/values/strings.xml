@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">MarketMind Studio</string>
+    <string name="brand_tagline">Inteligência &amp; Estratégia Digital</string>
+    <string name="active_project_label">Cérebro do Projeto</string>
+    <string name="ai_notice_title">Modo Prévia Local (sem Firebase)</string>
+    <string name="ai_notice_body">As saídas de IA abaixo são respostas de exemplo geradas com base nos dados do seu projeto ativo. Para conectar ao Gemini em tempo real, ative o Firebase AI Logic.</string>
+    <string name="copied_feedback">Copiado para a área de transferência</string>
+    <string name="saved_vault_feedback">Salvo no Cofre de Ativos</string>
+    <string name="project_saved_feedback">Projeto salvo no Cérebro</string>
+    <string name="project_created_feedback">Novo projeto criado e ativado</string>
+    <string name="asset_deleted_feedback">Ativo excluído do Cofre</string>
+</resources>

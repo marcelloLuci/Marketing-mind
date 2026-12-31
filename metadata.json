@@ -1,0 +1,6 @@
+{
+  "name": "MarketMind Studio",
+  "description": "Suíte completa de marketing digital com IA para ICP, análise de mercado, funis de vendas, copywriting, social media e cofre de ativos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
